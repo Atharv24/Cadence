@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #FAF8F5;
+  --surface: #FFFFFF;
+  --surface-muted: #F4F0E8;
+  --border-stone: #E7E2DA;
+  --ink: #1C1917;
+  --muted: #78716C;
+  --sage: #2F855A;
+  --sage-soft: #ECFDF5;
+  --sage-border: #A7F3D0;
+  --terracotta: #C2410C;
+  --terracotta-soft: #FFF7ED;
+  --terracotta-border: #FED7AA;
+}
+
+.dark {
+  --paper: #141210;
+  --surface: #1E1B18;
+  --surface-muted: #26221E;
+  --border-stone: #2E2A25;
+  --ink: #F5F2EB;
+  --muted: #A8A29E;
+  --sage: #4ADE80;
+  --sage-soft: #132A1E;
+  --sage-border: #1F4B34;
+  --terracotta: #FB923C;
+  --terracotta-soft: #2B1A12;
+  --terracotta-border: #522E1C;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border-stone: var(--border-stone);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-sage-border: var(--sage-border);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-terracotta-border: var(--terracotta-border);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
