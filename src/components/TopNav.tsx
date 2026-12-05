@@ -86,15 +86,17 @@ export function TopNav({
   return (
     <header className="sticky top-0 z-30 border-b border-border-stone bg-paper/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-border-stone bg-surface text-sage shadow-xs">
+        <div className="flex min-w-0 shrink items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-stone bg-surface text-sage shadow-xs">
             <BookOpenCheck className="h-5 w-5" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h1 className="font-serif text-lg font-semibold leading-tight tracking-tight text-ink">
               Cadence
             </h1>
-            <p className="text-xs text-muted">Personal Goal Journal</p>
+            <p className="hidden text-xs text-muted sm:block">
+              Personal Goal Journal
+            </p>
           </div>
         </div>
 
@@ -110,7 +112,7 @@ export function TopNav({
                 key={tab.id}
                 type="button"
                 onClick={() => onSelectTab(tab.id)}
-                className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors sm:flex-initial sm:text-sm ${
+                className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition-colors sm:flex-initial sm:px-3 sm:text-sm ${
                   isActive
                     ? 'bg-surface-muted text-ink shadow-xs'
                     : 'text-muted hover:text-ink'
@@ -123,15 +125,15 @@ export function TopNav({
           })}
         </nav>
 
-        <div className="order-2 flex items-center gap-1.5 sm:order-3">
+        <div className="order-2 flex shrink-0 items-center gap-1.5 sm:order-3">
           <button
             type="button"
             onClick={onOpenSyncModal}
             title="Cloud sync & account"
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${syncPillClass}`}
+            className={`inline-flex min-w-[96px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${syncPillClass}`}
           >
             <SyncIcon
-              className={`h-3.5 w-3.5 ${spinIcon ? 'animate-spin' : ''}`}
+              className={`h-3.5 w-3.5 shrink-0 ${spinIcon ? 'animate-spin' : ''}`}
             />
             <span>{syncLabel}</span>
           </button>
@@ -140,7 +142,7 @@ export function TopNav({
             type="button"
             onClick={onExportJson}
             title="Export JSON backup"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border-stone bg-surface px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:text-ink"
+            className="hidden items-center gap-1.5 rounded-lg border border-border-stone bg-surface px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:text-ink sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" />
             <span className="hidden md:inline">Export</span>
@@ -150,7 +152,7 @@ export function TopNav({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             title="Import JSON backup"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border-stone bg-surface px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:text-ink"
+            className="hidden items-center gap-1.5 rounded-lg border border-border-stone bg-surface px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:text-ink sm:inline-flex"
           >
             <Upload className="h-3.5 w-3.5" />
             <span className="hidden md:inline">Import</span>
